@@ -1,5 +1,7 @@
 # Primeira Onda OPS
 
+**Versão 1.0.0 estável · Em produção desde 26/12/2026 (release 1.0)**
+
 [English](README.md) | **Português**
 
 **A operação de uma escola de surf, organizada em um só lugar.**
@@ -25,6 +27,8 @@ O OPS reúne esse trabalho em uma aplicação acessível pelo celular, com exper
 | **Portal do Aluno** | Consulta de aulas, pacotes e dados pessoais; solicitações de agendamento, reagendamento e cancelamento, com aprovação e contrapropostas. |
 | **Equipe** | Acessos por perfil, agenda própria do instrutor e consulta de remuneração, repasses e histórico. |
 | **Financeiro** | Registro de vendas e recebimentos, pagamentos pendentes, remuneração e repasses, com resumos operacionais e financeiros. |
+| **Guardaria de pranchas** | Cadastro de pranchas, fotos privadas, mensalidades, antecipações, pesquisa e consulta operacional por instrutores autorizados. |
+| **Famílias e dependentes** | Agendamentos coletivos e gestão de créditos individuais ou compartilhados, com permissões específicas. |
 | **Comunicação** | Web Push com avisos operacionais e acesso ao contexto da notificação. |
 | **Experiência PWA** | Instalação em dispositivos compatíveis, atualização obrigatória quando uma nova versão está pronta e novidades contextualizadas por perfil. |
 | **Manutenção técnica** | Bloqueio temporário de escritas operacionais no backend e tela de manutenção, com controle técnico independente da aplicação. |
@@ -33,7 +37,7 @@ No portal, pedidos passam pela gestão; uma proposta de outra data ou horário r
 
 ## Produto em telas
 
-Todas as capturas utilizam **dados fictícios criados para demonstração**.
+Todas as capturas utilizam **dados fictícios criados para demonstração**. São registros de versões anteriores e podem diferir da interface atual.
 
 ### Portal do Aluno — pensado para o celular
 
@@ -109,11 +113,18 @@ O navegador recebe apenas configuração pública. Credenciais privilegiadas e a
 
 ### Qualidade como parte da entrega
 
-A validação local registrada reúne **983 testes automatizados em 141 arquivos**, com lint, TypeScript, build e validações PWA aprovados.
+A homologação final da versão 1.0 reuniu **187 testes automatizados aprovados**, complementados por evidências anteriores de segurança, integridade financeira, concorrência e recuperação. A publicação verificou 18/18 arquivos públicos e ocorreu sem indisponibilidade observada.
 
 As práticas incluem testes unitários e de integração, comportamento da interface, autorização, regressões e cenários de concorrência em PostgreSQL local. Mudanças críticas são verificadas pelo ciclo **RED → GREEN → REGRESSION**.
 
 A entrega combina ambientes separados, artefatos identificados e verificação de integridade para tornar cada publicação rastreável.
+
+### Integridade operacional e continuidade
+
+- Reversão transacional de finalizações elegíveis, com preservação do histórico financeiro e dos créditos.
+- Vencimento automático de solicitações e lembretes operacionais, sem efeitos financeiros indevidos.
+- Backups externos cifrados e restauração validada em ambiente isolado.
+- Builds reproduzíveis, verificação de integridade, publicação controlada e plano de rollback.
 
 ## Competências demonstradas
 
