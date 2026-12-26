@@ -1,5 +1,7 @@
 # Primeira Onda OPS
 
+**Stable v1.0.0 · Production release: December 26, 2026**
+
 **English** | [Português](README.pt-BR.md)
 
 **A surf school's day-to-day operations, organized in one place.**
@@ -25,6 +27,8 @@ OPS brings that work into an application accessible from a phone, with dedicated
 | **Student Portal** | Lessons, packages and profile details; booking, rescheduling and cancellation requests, with approval and counterproposals. |
 | **Team** | Role-based access, instructors' own schedules, earnings, payouts and history. |
 | **Financial tracking** | Recorded sales and receipts, pending payments, instructor earnings and payouts, with operational and financial summaries. |
+| **Board storage** | Board registration, private photos, monthly charges, advance payments, search and operational lookup by authorized instructors. |
+| **Families and dependents** | Group bookings and individual or shared package credits with dedicated permissions. |
 | **Communication** | Web Push operational alerts with access to the relevant notification context. |
 | **PWA experience** | Installation on supported devices, mandatory updates when a new version is ready and release notes tailored to each role. |
 | **Technical maintenance** | Temporary backend restrictions on operational writes and a maintenance screen, managed independently of the application. |
@@ -33,7 +37,7 @@ Portal requests are reviewed by management; a proposed change of date or time re
 
 ## Product walkthrough
 
-All screenshots use **fictional data created for demonstration**.
+All screenshots use **fictional data created for demonstration**. They show earlier versions and may differ from the current interface.
 
 ### Student Portal — designed for mobile
 
@@ -109,11 +113,18 @@ The browser receives only public configuration. Privileged credentials and autho
 
 ### Quality as part of delivery
 
-The recorded local validation includes **983 automated tests across 141 test files**, with lint, TypeScript, build and PWA checks passing.
+Final v1.0 acceptance included **187 passing automated tests**, supplemented by earlier security, financial integrity, concurrency and recovery evidence. Production delivery verified 18/18 public files, with no observed downtime.
 
 Practices include unit and integration tests, UI behavior, authorization, regression coverage and concurrency scenarios in local PostgreSQL. Critical changes are checked through **RED → GREEN → REGRESSION**.
 
 Delivery combines separate environments, identified artifacts and integrity verification to make each publication traceable.
+
+### Operational integrity and continuity
+
+- Transactional reversal of eligible lesson completions, preserving financial and credit history.
+- Automatic request expiration and operational reminders without unintended financial effects.
+- Encrypted external backups and validated restoration in an isolated environment.
+- Reproducible builds, integrity verification, controlled releases and rollback planning.
 
 ## Skills demonstrated
 
