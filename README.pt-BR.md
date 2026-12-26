@@ -1,141 +1,82 @@
 # Primeira Onda OPS
 
-**Versão 1.0.0 estável · Em produção desde 26/12/2026 (release 1.0)**
+[English](README.md) · **Português** · **Em produção · v1.0.0 · 26 de dezembro de 2026**
 
-[English](README.md) | **Português**
+Desenvolvi o OPS para uma escola de surf no litoral gaúcho. Pelo celular, as famílias solicitam aulas, os instrutores consultam a escala e a gestão acompanha a agenda, os créditos e o financeiro.
 
-**A operação de uma escola de surf, organizada em um só lugar.**
+![A aula das 08h30 na visão do instrutor, da gestão e da família](assets/cover.png)
 
-Sistema em produção que conecta agenda, alunos, instrutores, pacotes e controle financeiro a um Portal do Aluno mobile-first. Desenvolvido para os fluxos reais de uma escola, com regras de negócio e permissões aplicadas no backend.
+*Capturas da interface 1.0 em ambiente local, com pessoas, horários e valores fictícios. O código-fonte e os ambientes operacionais são privados.*
 
-> Case público de um produto real. O código-fonte e a documentação operacional permanecem privados.
+## Uma aula, três perspectivas
 
-[Funcionalidades](#funcionalidades) · [Produto em telas](#produto-em-telas) · [Arquitetura](#arquitetura) · [Engenharia e qualidade](#engenharia-e-qualidade)
+Uma família pode reservar duas vagas com o mesmo pacote. O instrutor precisa saber quantos alunos vão entrar no mar. A família quer conferir os créditos reservados. A escola precisa calcular a remuneração de quem deu a aula. Quando essas informações ficam espalhadas entre mensagens e registros separados, uma mudança de plano pode passar despercebida.
 
-## O problema que o OPS resolve
+Organizei o OPS em torno da aula que conecta essas decisões. **Às 08h30, quatro alunos e dois instrutores formam uma turma.** Cada perfil acompanha a mesma aula com informações próprias.
 
-Agendamentos, créditos e pagamentos distribuídos entre mensagens e controles isolados dificultam a visão da operação. A escola precisa saber quem vai fazer a aula, quem vai ensinar, quais créditos estão disponíveis e o que foi recebido — com cada pessoa acessando apenas o que lhe cabe.
-
-O OPS reúne esse trabalho em uma aplicação acessível pelo celular, com experiências próprias para gestão, instrutores e alunos.
-
-## Funcionalidades
-
-| Área | O que o sistema entrega |
+| Perfil | O que pode fazer |
 |---|---|
-| **Agenda e aulas** | Agendamento, reagendamento, cancelamento e conclusão; horários padrão e excepcionais; múltiplos alunos e instrutores por aula. |
-| **Alunos e créditos** | Cadastro e busca de alunos, pacotes e aulas avulsas, acompanhamento de créditos disponíveis, reservados e utilizados. |
-| **Portal do Aluno** | Consulta de aulas, pacotes e dados pessoais; solicitações de agendamento, reagendamento e cancelamento, com aprovação e contrapropostas. |
-| **Equipe** | Acessos por perfil, agenda própria do instrutor e consulta de remuneração, repasses e histórico. |
-| **Financeiro** | Registro de vendas e recebimentos, pagamentos pendentes, remuneração e repasses, com resumos operacionais e financeiros. |
-| **Guardaria de pranchas** | Cadastro de pranchas, fotos privadas, mensalidades, antecipações, pesquisa e consulta operacional por instrutores autorizados. |
-| **Famílias e dependentes** | Agendamentos coletivos e gestão de créditos individuais ou compartilhados, com permissões específicas. |
-| **Comunicação** | Web Push com avisos operacionais e acesso ao contexto da notificação. |
-| **Experiência PWA** | Instalação em dispositivos compatíveis, atualização obrigatória quando uma nova versão está pronta e novidades contextualizadas por perfil. |
-| **Manutenção técnica** | Bloqueio temporário de escritas operacionais no backend e tela de manutenção, com controle técnico independente da aplicação. |
+| [Gestão](assets/screenshots/gestao.png) | Analisar pedidos, escalar instrutores, localizar aulas a finalizar e registrar presenças. |
+| [Instrutor](assets/screenshots/minha-area.png) | Consultar a próxima turma, a escala do dia e o próprio saldo a receber. |
+| [Aluno ou responsável](assets/screenshots/portal.png) | Alternar entre perfis vinculados, solicitar horários, responder a contrapropostas e conferir o histórico. |
 
-No portal, pedidos passam pela gestão; uma proposta de outra data ou horário requer aceite explícito do aluno. O financeiro registra e acompanha as operações da escola; **não inclui checkout online pelo aluno**.
+### Quando só a filha vai surfar
 
-## Produto em telas
+Marina e a filha, Lia, têm uma aula juntas. Para a próxima, Marina quer reservar uma vaga **só para Lia**. O formulário começa sem participantes marcados. Marina seleciona a filha e confere como a aula será paga antes de enviar o pedido para análise da escola.
 
-Todas as capturas utilizam **dados fictícios criados para demonstração**. São registros de versões anteriores e podem diferir da interface atual.
+<p align="center">
+  <a href="assets/screenshots/portal-family.png"><img src="assets/screenshots/portal-family.png" width="44%" alt="Pedido familiar com apenas Lia selecionada como participante"></a>
+  <a href="assets/screenshots/portal-history.png"><img src="assets/screenshots/portal-history.png" width="44%" alt="Histórico de Marina com três aulas realizadas"></a>
+</p>
 
-### Portal do Aluno — pensado para o celular
+No pacote de 12 aulas da família, há **7 créditos disponíveis, 2 reservados e 3 utilizados**. Reservar a vaga e consumir o crédito são etapas separadas. Essa diferença faz sentido quando alguém precisa cancelar.
 
-Próxima aula, solicitação de agendamento e consulta de créditos em uma navegação própria para o aluno.
+### Da praia à recepção
 
-| Início | Solicitar agendamento | Pacotes e avulsas |
-|:---:|:---:|:---:|
-| <img src="assets/screenshots/portaldoaluno-home.jpg" alt="Portal do Aluno com próxima aula e atalhos principais" width="230"> | <img src="assets/screenshots/portaldoaluno-agendamento.jpg" alt="Solicitação de aula com data, horário e observações" width="230"> | <img src="assets/screenshots/portaldoaluno-pacotes.jpg" alt="Consulta de créditos e situação dos pagamentos" width="230"> |
+No celular, a equipe consulta as próximas aulas. Em uma tela maior, a gestão compara turmas lado a lado. Se a quantidade de alunos por instrutor ultrapassar a sugestão da escola, a Agenda sinaliza a pendência sem bloquear um agendamento válido.
 
-Histórico de aulas e edição dos dados pessoais completam a experiência do aluno.
+![Agenda em tela grande com quatro turmas, instrutores e situações de confirmação](assets/screenshots/desktop.png)
 
-| Minhas aulas | Perfil |
-|:---:|:---:|
-| <img src="assets/screenshots/portaldoaluno-minhas-aulas.jpg" alt="Histórico de aulas no Portal do Aluno" width="230"> | <img src="assets/screenshots/portaldoaluno-perfil.jpg" alt="Edição de dados pessoais e contato no Portal do Aluno" width="230"> |
+[Agenda no celular](assets/screenshots/agenda.png) · [Busca de alunos](assets/screenshots/alunos.png) · [Pacotes e avulsas](assets/screenshots/pacotes.png)
 
-### Gestão — agenda e aulas
+### Financeiro e Guardaria
 
-Organize horários, aulas, alunos e instrutores em uma visão clara da agenda da escola.
+O Financeiro separa vendas, recebimentos, remunerações e repasses. Na Guardaria, **dez pranchas a R$ 50** projetam uma média de R$ 500 mensais se a ocupação se mantiver. Com três mensalidades de janeiro pagas antecipadamente, restam **R$ 350 a receber em janeiro**. As antecipações continuam compondo a receita daquele mês.
 
-<img src="assets/screenshots/agenda.png" alt="Agenda com horários, aulas, alunos e instrutores" width="680">
+<p align="center">
+  <a href="assets/screenshots/financeiro.png"><img src="assets/screenshots/financeiro.png" width="44%" alt="Vendas, recebimentos, remunerações e saldos da escola em dezembro"></a>
+  <a href="assets/screenshots/guardaria.png"><img src="assets/screenshots/guardaria.png" width="44%" alt="Dez pranchas armazenadas, projeção mensal e valores a receber por mês"></a>
+</p>
+
+O instrutor pode localizar a prancha e ampliar sua foto sem acessar contatos, pagamentos ou dívidas do cliente. O backend entrega somente os dados operacionais autorizados para consulta.
+
+## Decisões de engenharia
+
+**E se alguém finalizar a aula errada?** A finalização pode consumir créditos, gerar cobrança e registrar remuneração. Implementei a reversão em uma única transação. O sistema identifica os efeitos daquele ciclo e preserva pagamentos independentes. Um recebimento lançado por engano na finalização pode ser corrigido sem simular uma saída de caixa. Se uma mudança posterior impedir a reversão segura, a gestão recebe uma explicação e a operação inteira é interrompida.
+
+**E se o pedido vencer com a tela aberta?** A interface se atualiza no prazo. Ao receber uma decisão, o servidor confere o vencimento mesmo que a rotina agendada ainda não tenha rodado. No reagendamento, vale o início do novo horário proposto. No cancelamento, a gestão pode decidir até o fim da aula original, desde que ela continue elegível.
 
 <details>
-<summary>Explorar financeiro, alunos, pacotes e instrutores</summary>
+<summary><strong>Tecnologias, permissões e confiabilidade</strong></summary>
 
-Vendas, recebimentos, remuneração e repasses têm significados distintos e são apresentados separadamente.
-
-| Financeiro | Alunos | Pacotes e avulsas |
-|:---:|:---:|:---:|
-| <img src="assets/screenshots/financeiro-owner-admin.png" alt="Painel financeiro com indicadores por período e saldos gerais" width="230"> | <img src="assets/screenshots/alunos.png" alt="Busca e gestão de cadastros de alunos com dados de demonstração" width="230"> | <img src="assets/screenshots/pacotes-e-avulsa.png" alt="Gestão de pacotes, aulas avulsas e pagamentos" width="230"> |
-
-| Instrutores | Saldo e histórico do instrutor |
-|:---:|:---:|
-| <img src="assets/screenshots/instrutores.png" alt="Visão de instrutores e respectivos saldos" width="230"> | <img src="assets/screenshots/saldo-instrutor.png" alt="Remuneração, pagamentos e histórico do instrutor" width="230"> |
+- **Interface** · React, TypeScript, Vite e Tailwind CSS. PWA instalável com temas claro e escuro, navegação móvel e notificações Web Push que abrem a tela correspondente.
+- **Backend** · Supabase Auth, PostgreSQL, políticas de acesso por linha, funções de banco, Storage privado e Edge Functions. As permissões de cada perfil valem também para os dados retornados.
+- **Consistência** · Verificação de versões, bloqueios transacionais e operações idempotentes protegem contra alterações concorrentes e envios repetidos. Uma fila separa a entrega das notificações das decisões operacionais.
+- **Publicação** · Ambientes separados de homologação e produção, builds reproduzíveis, conferência dos arquivos por hash, validação após publicação e versão anterior disponível para retorno.
 
 </details>
 
-As capturas ilustram a interface do produto. O case não oferece acesso a contas ou dados de produção.
+<details>
+<summary><strong>Como validei a versão estável</strong></summary>
 
-## Experiência mobile-first e PWA
+A candidata passou nos **187 testes automatizados de 16 arquivos** selecionados para a regressão. Combinei Vitest e Testing Library com ensaios SQL isolados e automação de navegador. A cobertura incluiu vínculos familiares, vendas, solicitações, permissões e atualização do PWA. A gestão também homologou o produto em aparelho físico.
 
-- **Instalação em dispositivos compatíveis:** acesso como aplicativo, com layout responsivo também no desktop.
-- **Atualização segura:** uma nova versão pronta exige atualização; rascunhos e operações pendentes ou incertas bloqueiam a troca até que seja seguro continuar, com coordenação entre abas.
-- **Navegação Push protegida:** o destino abre diretamente quando permitido. Com edição ou operação pendente, a atividade é preservada e o usuário escolhe quando abrir a notificação.
-- **Novidades relevantes:** consulta voluntária de novidades e histórico filtrados para gestão, instrutor ou aluno, associados à versão instalada.
-- **Manutenção real:** proteção no servidor durante intervenções técnicas, com uma mensagem clara para os usuários.
+Validei a recuperação em separado. Uma cópia externa cifrada foi baixada e restaurada em ambiente isolado, com **17 controles aprovados**. A primeira restauração com fotografias reais de pranchas segue em acompanhamento.
 
-A PWA armazena assets estáticos; respostas de autenticação e dados operacionais não são cacheadas para uso offline. A operação do sistema exige conexão.
+</details>
 
-## Arquitetura
+## Minha atuação
 
-| Camada | Tecnologias e responsabilidades |
-|---|---|
-| **Interface** | React, TypeScript, Vite, Tailwind CSS e React Router. |
-| **Identidade e dados** | Supabase Auth e PostgreSQL, com Row Level Security, constraints, funções e operações transacionais. |
-| **Serviços de backend** | Supabase Edge Functions para operações privilegiadas e processamento de notificações. |
-| **Notificações** | Web Push com VAPID, fila de eventos e controle de entregas no PostgreSQL; processamento com pg_cron e pg_net. |
-| **Entrega** | Cloudflare Pages, PWA e Service Worker para assets estáticos e atualização controlada. |
-| **Qualidade** | Vitest, Testing Library, testes SQL, ESLint, TypeScript e validações de build/PWA. |
+Participei do levantamento das necessidades da escola e conduzi o desenho dos fluxos móveis, a implementação full-stack, as validações de integridade, os testes e as publicações. O uso em campo orientou decisões como a seleção explícita dos participantes e a reversão segura de uma finalização.
 
-O navegador recebe apenas configuração pública. Credenciais privilegiadas e autorização de operações sensíveis ficam no backend.
-
-## Engenharia e qualidade
-
-### Desafios resolvidos
-
-| Desafio | Abordagem |
-|---|---|
-| **Manter créditos e valores coerentes** | Reserva e consumo de créditos, transações e idempotência; vendas, recebimentos e repasses tratados separadamente. |
-| **Restringir acesso conforme a função** | Autorização no servidor e RLS, com visões próprias para gestão, instrutor e aluno. |
-| **Atualizar sem interromper uma atividade protegida** | Admissão de atualização entre abas, identificação de documento e Service Worker e proteção de formulários e operações. |
-| **Abrir notificações com segurança** | Revalidação de sessão e permissões antes da navegação, respeitando edição, manutenção e atualização. |
-| **Preservar o histórico do negócio** | Compras, preços e movimentos registrados mantêm suas condições históricas. |
-
-### Qualidade como parte da entrega
-
-A homologação final da versão 1.0 reuniu **187 testes automatizados aprovados**, complementados por evidências anteriores de segurança, integridade financeira, concorrência e recuperação. A publicação verificou 18/18 arquivos públicos e ocorreu sem indisponibilidade observada.
-
-As práticas incluem testes unitários e de integração, comportamento da interface, autorização, regressões e cenários de concorrência em PostgreSQL local. Mudanças críticas são verificadas pelo ciclo **RED → GREEN → REGRESSION**.
-
-A entrega combina ambientes separados, artefatos identificados e verificação de integridade para tornar cada publicação rastreável.
-
-### Integridade operacional e continuidade
-
-- Reversão transacional de finalizações elegíveis, com preservação do histórico financeiro e dos créditos.
-- Vencimento automático de solicitações e lembretes operacionais, sem efeitos financeiros indevidos.
-- Backups externos cifrados e restauração validada em ambiente isolado.
-- Builds reproduzíveis, verificação de integridade, publicação controlada e plano de rollback.
-
-## Competências demonstradas
-
-- Desenvolvimento full-stack orientado a uma operação real.
-- Modelagem de dados, regras de negócio e controle de acesso.
-- Experiência mobile-first para públicos com necessidades distintas.
-- Integração entre PWA, notificações e serviços de backend.
-- Testes de regressão e processo de entrega controlado.
-
-## Desenvolvedor
-
-**Juan Vieira** · Software Developer
-
-[Perfil no GitHub](https://github.com/juanbvdev)
+[Juan Vieira](https://github.com/juanbvdev) · Desenvolvedor de software

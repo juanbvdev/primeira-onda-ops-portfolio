@@ -1,141 +1,82 @@
 # Primeira Onda OPS
 
-**Stable v1.0.0 · Production release: December 26, 2026**
+**English** · [Português](README.pt-BR.md) · **Production · v1.0.0 · December 26, 2026**
 
-**English** | [Português](README.pt-BR.md)
+A mobile-first web app I built for a surf school in southern Brazil. It connects the people booking lessons, the instructors teaching them and the team keeping track of credits and money.
 
-**A surf school's day-to-day operations, organized in one place.**
+![The same 8:30 lesson on the instructor dashboard, management dashboard and family portal](assets/cover.png)
 
-A production application connecting scheduling, students, instructors, packages and financial tracking with a mobile-first Student Portal. Built around a real school's workflows, with business rules and permissions enforced on the backend.
+*Screens from the v1.0 interface in Brazilian Portuguese. I used a local test environment with fictional people, schedules and amounts. The source code and live systems are private.*
 
-> A public case study of a real product. Source code and operational documentation remain private.
+## One lesson, three views
 
-[Features](#features) · [Product walkthrough](#product-walkthrough) · [Architecture](#architecture) · [Engineering and quality](#engineering-and-quality)
+A family can book two places using one package. The instructor needs a headcount, the parent needs to know whose credits are reserved, and the school needs to know what it owes the instructor. When those answers live in separate messages and records, a change of plan is easy to miss.
 
-## The problem OPS solves
+I designed OPS around the lesson that connects those decisions. **At 8:30, four students and two instructors share one class.** Here’s what each person can do.
 
-Bookings, credits and payments spread across messages and separate records make it difficult to see the whole operation. The school needs to know who is attending, who is teaching, which credits are available and what has been received — while giving each person access only to the information they need.
-
-OPS brings that work into an application accessible from a phone, with dedicated experiences for management, instructors and students.
-
-## Features
-
-| Area | What the system delivers |
+| Who | What they see and do |
 |---|---|
-| **Scheduling and lessons** | Booking, rescheduling, cancellation and completion; standard and exceptional times; multiple students and instructors per lesson. |
-| **Students and credits** | Student registration and search, packages and one-off lessons, tracking of available, reserved and used credits. |
-| **Student Portal** | Lessons, packages and profile details; booking, rescheduling and cancellation requests, with approval and counterproposals. |
-| **Team** | Role-based access, instructors' own schedules, earnings, payouts and history. |
-| **Financial tracking** | Recorded sales and receipts, pending payments, instructor earnings and payouts, with operational and financial summaries. |
-| **Board storage** | Board registration, private photos, monthly charges, advance payments, search and operational lookup by authorized instructors. |
-| **Families and dependents** | Group bookings and individual or shared package credits with dedicated permissions. |
-| **Communication** | Web Push operational alerts with access to the relevant notification context. |
-| **PWA experience** | Installation on supported devices, mandatory updates when a new version is ready and release notes tailored to each role. |
-| **Technical maintenance** | Temporary backend restrictions on operational writes and a maintenance screen, managed independently of the application. |
+| [School staff](assets/screenshots/gestao.png) | Review requests, assign instructors, spot lessons awaiting completion and record attendance. |
+| [Instructor](assets/screenshots/minha-area.png) | See the next class, the day’s assignments and their own outstanding earnings. |
+| [Parent or student](assets/screenshots/portal.png) | Switch between linked profiles, request a time, respond to a counteroffer and check lesson history. |
 
-Portal requests are reviewed by management; a proposed change of date or time requires the student's explicit acceptance. Financial features record and track school operations; **student online checkout is not included**.
+### Booking for a child
 
-## Product walkthrough
+Marina and her daughter Lia have a lesson together. For the next one, Marina wants to book **only Lia**. The form starts with nobody selected. Marina picks Lia and reviews how the lesson will be covered before submitting a request for staff approval.
 
-All screenshots use **fictional data created for demonstration**. They show earlier versions and may differ from the current interface.
+<p align="center">
+  <a href="assets/screenshots/portal-family.png"><img src="assets/screenshots/portal-family.png" width="44%" alt="Only Lia selected in the family booking form"></a>
+  <a href="assets/screenshots/portal-history.png"><img src="assets/screenshots/portal-history.png" width="44%" alt="Marina’s history with three completed lessons"></a>
+</p>
 
-### Student Portal — designed for mobile
+The family’s 12-lesson package has **7 credits available, 2 reserved and 3 used**. Reserving a place and consuming a credit are separate steps. That distinction matters when someone cancels.
 
-The next lesson, booking requests and credit information in navigation built for students.
+### From the beach to the front desk
 
-| Home | Booking request | Packages and one-off lessons |
-|:---:|:---:|:---:|
-| <img src="assets/screenshots/portaldoaluno-home.jpg" alt="Student Portal showing the next lesson and main shortcuts" width="230"> | <img src="assets/screenshots/portaldoaluno-agendamento.jpg" alt="Lesson request with date, time and notes" width="230"> | <img src="assets/screenshots/portaldoaluno-pacotes.jpg" alt="Package credits and payment status" width="230"> |
+Staff can check upcoming classes on a phone or compare groups side by side on a larger screen. A suggested student-to-instructor ratio flags classes for review without blocking a valid booking.
 
-Lesson history and profile editing complete the student experience.
+![Desktop schedule with four groups, assigned instructors and confirmation status](assets/screenshots/desktop.png)
 
-| Lessons | Profile |
-|:---:|:---:|
-| <img src="assets/screenshots/portaldoaluno-minhas-aulas.jpg" alt="Student Portal lesson history" width="230"> | <img src="assets/screenshots/portaldoaluno-perfil.jpg" alt="Editing personal and contact details in the Student Portal" width="230"> |
+[Mobile schedule](assets/screenshots/agenda.png) · [Student lookup](assets/screenshots/alunos.png) · [Packages and single lessons](assets/screenshots/pacotes.png)
 
-### Management — scheduling and lessons
+### Money and board storage
 
-Organize time slots, lessons, students and instructors in a clear view of the school schedule.
+The finance view separates sales, receipts, instructor earnings and payouts. Board storage adds another distinction. **Ten boards at R$50 each** project R$500 a month if occupancy holds. Three prepaid January fees leave **R$350 to collect in January**. The prepayments still count toward January revenue.
 
-<img src="assets/screenshots/agenda.png" alt="Schedule with lessons, students and instructors" width="680">
+<p align="center">
+  <a href="assets/screenshots/financeiro.png"><img src="assets/screenshots/financeiro.png" width="44%" alt="December sales, receipts, instructor earnings and current balances"></a>
+  <a href="assets/screenshots/guardaria.png"><img src="assets/screenshots/guardaria.png" width="44%" alt="Ten stored boards, monthly projection and outstanding fees by month"></a>
+</p>
+
+An instructor can look up a board and enlarge its photo without seeing the customer’s contact details, payment history or balance. The backend returns a limited read-only view.
+
+## Engineering decisions
+
+**What if someone closes the wrong lesson?** Completion can consume credits, create a charge and record instructor earnings. I made reversal a single transaction. It checks which effects belong to that completion cycle and preserves independent payments. An incorrectly recorded receipt from the cycle can be corrected without inventing a cash refund. If later changes prevent a safe reversal, staff get a reason instead of a partial correction.
+
+**What if a request expires while the screen is open?** The UI updates at the deadline. The server checks the effective deadline again on a decision, even if the scheduled job hasn’t run yet. A reschedule uses the proposed start time. A cancellation stays actionable until the original lesson ends, provided the lesson is still eligible.
 
 <details>
-<summary>Explore financial tracking, students, packages and instructors</summary>
+<summary><strong>Stack, permissions and reliability</strong></summary>
 
-Sales, receipts, instructor earnings and payouts have distinct meanings and are presented separately.
-
-| Financial overview | Students | Packages and one-off lessons |
-|:---:|:---:|:---:|
-| <img src="assets/screenshots/financeiro-owner-admin.png" alt="Financial dashboard with period indicators and overall balances" width="230"> | <img src="assets/screenshots/alunos.png" alt="Student search and management using demonstration data" width="230"> | <img src="assets/screenshots/pacotes-e-avulsa.png" alt="Package, one-off lesson and payment management" width="230"> |
-
-| Instructors | Instructor balance and history |
-|:---:|:---:|
-| <img src="assets/screenshots/instrutores.png" alt="Instructor overview and balances" width="230"> | <img src="assets/screenshots/saldo-instrutor.png" alt="Instructor earnings, payments and history" width="230"> |
+- **Client** · React, TypeScript, Vite and Tailwind CSS. An installable PWA with light and dark themes, mobile navigation and contextual Web Push links.
+- **Backend** · Supabase Auth, PostgreSQL, row-level security, database functions, private Storage and Edge Functions. Role checks apply to data access as well as navigation.
+- **Consistency** · Version checks, transactional locks and idempotent writes protect against concurrent edits and repeat submissions. Scheduled processing and a notification outbox keep delivery separate from operational decisions.
+- **Delivery** · Separate demonstration and production environments, reproducible builds, file hashes, post-release checks and an identified rollback target.
 
 </details>
 
-The screenshots illustrate the product interface. This case study does not provide access to production accounts or data.
+<details>
+<summary><strong>How I verified the stable release</strong></summary>
 
-## Mobile-first PWA experience
+The release candidate passed **187 automated tests across 16 files** in the selected regression suite. I combined Vitest and Testing Library checks with isolated SQL scenarios and browser automation. Tests covered family access, package sales, booking requests, role restrictions and PWA updates. School management also reviewed the product on a physical device.
 
-- **Installation on supported devices:** app-like access, with a responsive layout on desktop too.
-- **Safe updates:** a ready new version requires an update; drafts and pending or uncertain operations block the transition until it is safe to proceed, with coordination across tabs.
-- **Protected Push navigation:** the destination opens directly when permitted. During editing or a pending operation, the activity is preserved and the user chooses when to open the notification.
-- **Relevant release notes:** optional access to notes and history filtered for management, instructors or students, tied to the installed version.
-- **Real maintenance controls:** server-side protection during technical interventions, with clear messaging for users.
+I checked recovery separately. An encrypted off-site backup was downloaded and restored in isolation. The rehearsal passed **17 checks**. Recovery of real board photos remains a follow-up.
 
-The PWA caches static assets; authentication responses and operational data are not cached for offline use. The system requires connectivity for business operations.
+</details>
 
-## Architecture
+## My role
 
-| Layer | Technologies and responsibilities |
-|---|---|
-| **Interface** | React, TypeScript, Vite, Tailwind CSS and React Router. |
-| **Identity and data** | Supabase Auth and PostgreSQL, with Row Level Security, constraints, functions and transactional operations. |
-| **Backend services** | Supabase Edge Functions for privileged operations and notification processing. |
-| **Notifications** | Web Push with VAPID, a PostgreSQL event outbox and delivery tracking; processing through pg_cron and pg_net. |
-| **Delivery** | Cloudflare Pages, PWA and a Service Worker for static assets and controlled updates. |
-| **Quality** | Vitest, Testing Library, SQL tests, ESLint, TypeScript and build/PWA validation. |
+I worked across product discovery, mobile interaction design, full-stack implementation, database integrity, testing and production releases. The school’s feedback shaped details such as explicit participant selection and the ability to undo a lesson safely.
 
-The browser receives only public configuration. Privileged credentials and authorization for sensitive operations stay on the backend.
-
-## Engineering and quality
-
-### Engineering challenges addressed
-
-| Challenge | Approach |
-|---|---|
-| **Keeping credits and financial records consistent** | Credit reservation and consumption, transactions and idempotency; sales, receipts and payouts handled separately. |
-| **Restricting access by responsibility** | Server-side authorization and RLS, with dedicated views for management, instructors and students. |
-| **Updating without interrupting a protected activity** | Cross-tab update admission, document and Service Worker identity checks, and protection for forms and operations. |
-| **Opening notifications safely** | Session and permission revalidation before navigation, respecting edits, maintenance and updates. |
-| **Preserving business history** | Recorded purchases, prices and movements retain their historical terms. |
-
-### Quality as part of delivery
-
-Final v1.0 acceptance included **187 passing automated tests**, supplemented by earlier security, financial integrity, concurrency and recovery evidence. Production delivery verified 18/18 public files, with no observed downtime.
-
-Practices include unit and integration tests, UI behavior, authorization, regression coverage and concurrency scenarios in local PostgreSQL. Critical changes are checked through **RED → GREEN → REGRESSION**.
-
-Delivery combines separate environments, identified artifacts and integrity verification to make each publication traceable.
-
-### Operational integrity and continuity
-
-- Transactional reversal of eligible lesson completions, preserving financial and credit history.
-- Automatic request expiration and operational reminders without unintended financial effects.
-- Encrypted external backups and validated restoration in an isolated environment.
-- Reproducible builds, integrity verification, controlled releases and rollback planning.
-
-## Skills demonstrated
-
-- Full-stack development grounded in real operations.
-- Data modeling, business rules and access control.
-- Mobile-first experiences for users with different needs.
-- Integration of PWA, notifications and backend services.
-- Regression testing and a controlled delivery process.
-
-## Developer
-
-**Juan Vieira** · Software Developer
-
-[GitHub Profile](https://github.com/juanbvdev)
+[Juan Vieira](https://github.com/juanbvdev) · Software Developer
